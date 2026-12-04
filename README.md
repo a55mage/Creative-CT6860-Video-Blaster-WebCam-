@@ -1,5 +1,13 @@
 # WebCam Go for modern systems
 
+**Download the latest version:**
+[Windows (x64)](https://github.com/a55mage/Creative-CT6860-Video-Blaster-WebCam-/releases/latest/download/wcgo-windows-x64.zip) ·
+[Linux (x64)](https://github.com/a55mage/Creative-CT6860-Video-Blaster-WebCam-/releases/latest/download/wcgo-linux-x64.tar.gz) ·
+[macOS](https://github.com/a55mage/Creative-CT6860-Video-Blaster-WebCam-/releases/latest/download/wcgo-macos.tar.gz) ·
+[all releases](https://github.com/a55mage/Creative-CT6860-Video-Blaster-WebCam-/releases)
+
+*[Leggi in italiano](docs/README.it.md)*
+
 Modern, open-source software for the **Creative Video Blaster WebCam Go**
 (model **CT6860**, USB `1046:9967`) — a 1999 webcam that can also be detached and used
 as a stand-alone camera with internal memory. Creative's drivers stopped at
@@ -37,9 +45,13 @@ Ready-made builds are attached to every
 
 | Package | Contents |
 |---|---|
-| `wcgo-windows-x64.zip` | `wcgo-gui.exe` (window), `wcgo.exe` (command line), `wcgo-vcam-setup.exe` + `wcgo_vcam.dll` (virtual camera) |
-| `wcgo-linux-x64.tar.gz` | `wcgo-gui`, `wcgo`, udev rule |
-| `wcgo-macos.tar.gz` | `wcgo-gui`, `wcgo` |
+| [`wcgo-windows-x64.zip`](https://github.com/a55mage/Creative-CT6860-Video-Blaster-WebCam-/releases/latest/download/wcgo-windows-x64.zip) | `wcgo-gui.exe` (window), `wcgo.exe` (command line), `wcgo-vcam-setup.exe` + `wcgo_vcam.dll` (virtual camera) |
+| [`wcgo-linux-x64.tar.gz`](https://github.com/a55mage/Creative-CT6860-Video-Blaster-WebCam-/releases/latest/download/wcgo-linux-x64.tar.gz) | `wcgo-gui`, `wcgo`, udev rule |
+| [`wcgo-macos.tar.gz`](https://github.com/a55mage/Creative-CT6860-Video-Blaster-WebCam-/releases/latest/download/wcgo-macos.tar.gz) | `wcgo-gui`, `wcgo` (Apple Silicon) |
+
+The programs are not code-signed: Windows SmartScreen may warn on first start
+(*More info → Run anyway*), and on macOS you may need to allow them in
+*System Settings → Privacy & Security*.
 
 ## Setup
 
@@ -144,7 +156,6 @@ tag like `v0.2.0` is pushed.
 | `wcgo-rs/src/video.rs` | webcam mode: sensor setup, frame buffers, JPEG/UYVY frames |
 | `wcgo-rs/src/gui.rs`, `src/bin/` | photo manager window and command line |
 | `wcgo-rs/vcam/` | Windows 11 virtual camera (media source DLL + setup tool) |
-| `wcgo/` | first Python implementation (reference; `pip install .`) |
 | `docs/protocollo.md` | USB protocol documentation (Italian) |
 | `tools/re/` | small helpers used to study the original driver |
 | `linux/` | udev rule |

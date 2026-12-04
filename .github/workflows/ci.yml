@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            packages: "--workspace"
+          - os: ubuntu-latest
+            packages: "-p wcgo"
+          - os: macos-latest
+            packages: "-p wcgo"
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: wcgo-rs
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libudev-dev libgtk-3-dev libxkbcommon-dev libwayland-dev libgl1-mesa-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: wcgo-rs
+      - name: Build
+        run: cargo build --release ${{ matrix.packages }}
+      - name: Test
+        run: cargo test --release ${{ matrix.packages }}

@@ -1,0 +1,42 @@
+[package]
+name = "wcgo"
+version = "0.2.0"
+edition = "2021"
+description = "Photo manager for the Creative Video Blaster WebCam Go (CT6860, USB 1046:9967)"
+license = "GPL-2.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "wcgo"
+path = "src/bin/wcgo.rs"
+
+[[bin]]
+name = "wcgo-gui"
+path = "src/bin/wcgo-gui.rs"
+
+[dependencies]
+libusb1-sys = { version = "0.7", features = ["vendored"] }
+thiserror = "2"
+log = "0.4"
+env_logger = "0.11"
+clap = { version = "4", features = ["derive"] }
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "clipboard", "accesskit", "wayland", "x11"] }
+egui_extras = "0.38"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+rfd = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+open = "5"
+libc = "0.2.191"
+jpeg-decoder = "0.3.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+
+[workspace]
+members = [".", "vcam"]

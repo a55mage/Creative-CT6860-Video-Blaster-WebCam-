@@ -1,0 +1,14 @@
+# build output
+wcgo-rs/target/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# personal data and reverse-engineering material (not redistributable)
+foto/
+dump/
+originale/
+*.orig
+*.part

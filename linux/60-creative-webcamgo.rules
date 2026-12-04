@@ -1,0 +1,7 @@
+# Creative Video Blaster WebCam Go (CT6860) — accesso USB senza root per wcgo.
+# Installazione:
+#   sudo cp 60-creative-webcamgo.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload && sudo udevadm trigger
+# Nota: il modulo del kernel gspca_ov519 può prendere la fotocamera come webcam;
+# wcgo lo stacca automaticamente mentre scarica le foto.
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1046", ATTRS{idProduct}=="9967", MODE="0660", TAG+="uaccess"
